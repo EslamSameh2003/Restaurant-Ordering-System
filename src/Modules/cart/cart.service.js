@@ -16,9 +16,7 @@ const getCartItemsService = async (userId) => {
         ]
     });
 
-    if (!cart) {
-        throw new AppError("Cart not found", 404);
-    }
+    if (!cart) return { cartItems: [] };
 
     return cart;
 };

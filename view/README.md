@@ -1,16 +1,228 @@
-# React + Vite
+# Lava Suchi - Restaurant Ordering System
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A modern restaurant ordering interface for **Lava Suchi**, built with React and Vite. The project includes public browsing pages and protected customer features such as login, cart, checkout, and orders.
 
-Currently, two official plugins are available:
+## Screenshots
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Home
 
-## React Compiler
+![Lava Suchi home page](docs/screenshots/home.png)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Menu
 
-## Expanding the Oxlint configuration
+![Lava Suchi menu page](docs/screenshots/menu.png)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+### Login
+
+![Lava Suchi login page](docs/screenshots/login.png)
+
+### About
+
+![Lava Suchi about page](docs/screenshots/about.png)
+
+## Features
+
+- Responsive restaurant home page.
+- Public menu preview and category browsing.
+- User registration and login.
+- Shopping cart and checkout.
+- Order history.
+- Admin dashboard for authorized users.
+- About and contact pages.
+- JWT authentication through the REST API.
+
+## Technology Stack
+
+| Area | Technology |
+|---|---|
+| Frontend | React 19, Vite, React Router |
+| Styling | Tailwind CSS |
+| Icons | Lucide React |
+| API requests | Axios |
+| Backend | Node.js, Express |
+| Database | MySQL, Sequelize |
+| Authentication | JWT |
+
+## Main Pages
+
+| Page | Route |
+|---|---|
+| Home | `/` |
+| Menu | `/menu` |
+| Menu item details | `/menu/:id` |
+| About | `/about` |
+| Contact | `/contact` |
+| Login | `/login` |
+| Register | `/register` |
+| Cart | `/cart` |
+| Checkout | `/checkout` |
+| Orders | `/orders` |
+| Admin dashboard | `/admin` |
+
+## Prerequisites
+
+Before running the project, install:
+
+- [Node.js](https://nodejs.org/) 18 or newer
+- npm
+- [MySQL](https://www.mysql.com/)
+
+## Installation
+
+The repository contains separate backend and frontend applications.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/EslamSameh2003/Restaurant-Ordering-System.git
+cd Restaurant-Ordering-System
+```
+
+### 2. Install backend dependencies
+
+Run this command from the repository root:
+
+```bash
+npm install
+```
+
+### 3. Configure the backend database
+
+Create a `.env` file in the repository root:
+
+```env
+PORT=3000
+
+DB_NAME=restaurant_ordering
+DB_USER=root
+DB_PASSWORD=your_mysql_password
+DB_PORT=3306
+DB_HOST=127.0.0.1
+DB_DIALECT=mysql
+
+JWT_SECRET=your_jwt_secret
+```
+
+Create the database in MySQL:
+
+```sql
+CREATE DATABASE restaurant_ordering;
+```
+
+### 4. Start the backend
+
+From the repository root:
+
+```bash
+npm run dev
+```
+
+The API will run at:
+
+```text
+http://127.0.0.1:3000
+```
+
+The backend uses `/api` endpoints. For example:
+
+```text
+http://127.0.0.1:3000/api/auth
+http://127.0.0.1:3000/api/food
+http://127.0.0.1:3000/api/categories
+```
+
+### 5. Install frontend dependencies
+
+Open a second terminal and run:
+
+```bash
+cd view
+npm install
+```
+
+### 6. Start the frontend
+
+From the `view` folder:
+
+```bash
+npm run dev
+```
+
+Open:
+
+```text
+http://127.0.0.1:5173
+```
+
+The Vite development server proxies `/api` requests to `http://localhost:3000`.
+
+## Build for Production
+
+From the `view` folder:
+
+```bash
+npm run build
+```
+
+The production files are generated in:
+
+```text
+view/dist
+```
+
+To preview the production build:
+
+```bash
+npm run preview
+```
+
+## Frontend Structure
+
+```text
+view/
+├── docs/screenshots/
+├── src/
+│   ├── assets/
+│   ├── components/
+│   │   ├── food/
+│   │   └── layout/
+│   ├── context/
+│   ├── data/
+│   ├── pages/
+│   │   ├── Admin/
+│   │   ├── Auth/
+│   │   ├── Cart/
+│   │   ├── Checkout/
+│   │   ├── FoodDetails/
+│   │   ├── Home/
+│   │   ├── Menu/
+│   │   ├── Orders/
+│   │   └── Contact/
+│   ├── routes/
+│   ├── services/
+│   └── utils/
+└── package.json
+```
+
+## API Configuration
+
+The frontend reads `VITE_API_BASE_URL` from `view/.env`. The default configuration is:
+
+```env
+VITE_API_BASE_URL=/api
+```
+
+In development, Vite forwards API requests to the backend through `vite.config.js`.
+
+## Security Notes
+
+- Do not commit `.env` files or database credentials.
+- Use a strong random value for `JWT_SECRET`.
+- Change any example database passwords before deployment.
+- Use HTTPS and secure environment variables in production.
+
+## Author
+
+**Eslam Sameh**
+
+[GitHub](https://github.com/EslamSameh2003)

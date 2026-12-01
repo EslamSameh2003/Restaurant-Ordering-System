@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Lobster&family=Manrope:wght@400;500;600;700&family=Oleo+Script:wght@400;700&family=Outfit:wght@600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply m-0 bg-sora-cream text-sora-charcoal font-sans antialiased; }
+  a { @apply no-underline; }
+  button, input, select, textarea { font: inherit; }
+}
+@layer components {
+  .brand-name { font-family: 'Lobster', cursive; }
+  .home-heading { font-family: 'Outfit', sans-serif; letter-spacing: -0.045em; }
+  .page-kicker { @apply text-[11px] font-bold uppercase tracking-[0.2em] text-sora-red; }
+  .page-title { @apply mt-2 font-display text-4xl leading-tight md:text-5xl; }
+  .surface-card { @apply rounded-2xl border border-sora-beige bg-white shadow-[0_12px_36px_rgba(23,23,23,.06)]; }
+  .login-input { @apply w-full rounded-xl border border-sora-beige bg-sora-cream/60 py-4 pl-12 pr-12 text-sm text-sora-charcoal outline-none transition placeholder:text-sora-charcoal/35 focus:border-sora-red focus:bg-white focus:ring-4 focus:ring-sora-red/10; }
+  .login-input[type='password']::-ms-reveal,
+  .login-input[type='password']::-ms-clear { display: none; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 font-bold transition duration-300 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-dark { @apply bg-sora-charcoal text-white hover:bg-sora-red; }
+  .btn-red { @apply bg-sora-red text-white hover:bg-sora-charcoal; }
+  .btn-outline { @apply border border-sora-charcoal/20 text-sora-charcoal hover:border-sora-red hover:text-sora-red; }
+  .icon-button { @apply h-10 w-10 items-center justify-center rounded-full border border-white/20 hover:border-sora-red hover:text-sora-red transition; }
+  .icon-button.relative { @apply inline-flex; }
+  .nav-link { @apply relative text-xs font-bold uppercase tracking-[0.14em] text-sora-charcoal/70 hover:text-sora-red transition; }
+  .cart-badge { @apply absolute -right-1 -top-1 h-5 min-w-5 px-1 rounded-full bg-sora-red text-white text-[10px] grid place-items-center; }
+  .footer-title { @apply mb-5 font-display text-xl; }
+  .footer-line { @apply flex items-center gap-2 mb-3 text-sm text-white/60; }
+  .food-card { @apply overflow-hidden rounded-2xl border border-sora-charcoal/10 bg-white shadow-[0_12px_35px_rgba(23,23,23,.06)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_45px_rgba(23,23,23,.14)]; }
+  .food-image { @apply h-72 w-full object-cover transition duration-700 group-hover:scale-[1.05]; }
+  .field { @apply w-full border border-sora-charcoal/15 bg-white px-4 py-3 outline-none focus:border-sora-red; }
+  .label { @apply mb-2 block text-sm font-bold; }
+  .section-title { @apply font-display text-4xl md:text-5xl font-bold; }
+  .section-title.brand-name { font-family: 'Lobster', cursive; }
+  .section-title.feature-heading { font-family: 'Oleo Script', cursive; }
+  .status { @apply inline-flex rounded-full px-3 py-1 text-xs font-bold; }
+  .toast { @apply fixed bottom-5 left-1/2 -translate-x-1/2 z-[80] rounded-sm bg-sora-charcoal px-5 py-3 text-sm text-white shadow-xl; }
+  .skeleton { @apply animate-pulse rounded-sm bg-sora-beige; }
+}

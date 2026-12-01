@@ -6,19 +6,27 @@ A modern restaurant ordering interface for **Lava Suchi**, built with React and 
 
 ### Home
 
-![Lava Suchi home page](docs/screenshots/home.png)
+<p align="center">
+  <img src="docs/screenshots/home.png" alt="Lava Suchi home page" width="900">
+</p>
 
 ### Menu
 
-![Lava Suchi menu page](docs/screenshots/menu.png)
+<p align="center">
+  <img src="docs/screenshots/menu.png" alt="Lava Suchi menu page" width="900">
+</p>
 
 ### Login
 
-![Lava Suchi login page](docs/screenshots/login.png)
+<p align="center">
+  <img src="docs/screenshots/login.png" alt="Lava Suchi login page" width="900">
+</p>
 
 ### About
 
-![Lava Suchi about page](docs/screenshots/about.png)
+<p align="center">
+  <img src="docs/screenshots/about.png" alt="Lava Suchi about page" width="900">
+</p>
 
 ## Features
 
